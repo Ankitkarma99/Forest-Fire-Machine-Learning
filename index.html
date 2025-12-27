@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FWI Estimation Panel</title>
+
+<style>
+    body{
+        background:#dff1ff;
+        font-family: "Poppins", sans-serif;
+        text-align:center;
+        padding-top:60px;
+    }
+    .wrapper{
+        width:450px;
+        margin:auto;
+        background:#ffffff;
+        border-radius:15px;
+        padding:35px;
+        box-shadow:0 0 25px rgba(0,0,0,0.15);
+    }
+    .heading{
+        color:#005a97;
+        font-size:26px;
+        font-weight:600;
+        margin-bottom:18px;
+    }
+    .input-field{
+        width:88%;
+        padding:10px;
+        border-radius:8px;
+        border:1.4px solid #8a8a8a;
+        margin-bottom:10px;
+        font-size:15px;
+    }
+    .btn{
+        width:92%;
+        background:#0075d6;
+        color:white;
+        padding:12px;
+        font-size:17px;
+        border-radius:8px;
+        border:none;
+        cursor:pointer;
+        font-weight:500;
+    }
+    .btn:hover{
+        background:#0059a8;
+    }
+    .result-box{
+        margin-top:22px;
+        background:#fff1f1;
+        padding:12px;
+        border-radius:8px;
+        width:88%;
+        margin-left:auto;
+        margin-right:auto;
+        color:#c62828;
+        font-size:20px;
+        font-weight:bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="heading">🌲 Fire Weather Index Input Form</div>
+
+    <form method="POST" action="/fire-analyzer">
+
+        <input class="input-field" type="number" step="any" name="Temperature" placeholder="Enter Temperature (°C)" required><br>
+        <input class="input-field" type="number" step="any" name="RH" placeholder="Relative Humidity %" required><br>
+        <input class="input-field" type="number" step="any" name="WS" placeholder="Wind Speed (km/h)" required><br>
+        <input class="input-field" type="number" step="any" name="Rain" placeholder="Rainfall (mm)" required><br>
+        <input class="input-field" type="number" step="any" name="FFMC" placeholder="FFMC Value" required><br>
+        <input class="input-field" type="number" step="any" name="DMC" placeholder="DMC Value" required><br>
+        <input class="input-field" type="number" step="any" name="ISI" placeholder="ISI Index" required><br>
+        <input class="input-field" type="number" step="any" name="Classes" placeholder="Class Category" required><br>
+        <input class="input-field" type="number" step="any" name="Region" placeholder="Region Index" required><br>
+
+        <button class="btn">🔥 Generate Fire Index</button>
+    </form>
+
+    {% if score != None %}
+        <div class="result-box">
+            FWI Score = {{ score }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

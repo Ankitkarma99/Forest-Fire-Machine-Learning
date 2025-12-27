@@ -1,0 +1,31 @@
+<h1 style="text-align:center;margin-top:100px;font-family:Segoe UI;">
+   🔥 Fire Weather Index Prediction System 🔥
+</h1>
+
+<p style="text-align:center;font-size:20px;">Machine Learning Based FWI Evaluation</p>
+
+<div style="width:380px;margin:auto;background:white;padding:25px;border-radius:11px;
+            box-shadow:0 0 15px rgba(0,0,0,.12);margin-top:45px;text-align:center;">
+
+    <form action="/fire-analyzer" method="post">
+
+        <input type="number" name="Temperature" placeholder="Temperature" required><br><br>
+        <input type="number" name="RH" placeholder="Humidity (RH)" required><br><br>
+        <input type="number" name="Ws" placeholder="Wind Speed" required><br><br>
+        <input type="number" name="Rain" placeholder="Rainfall" required><br><br>
+        <input type="number" name="FFMC" placeholder="FFMC" required><br><br>
+        <input type="number" name="DMC" placeholder="DMC" required><br><br>
+        <input type="number" name="ISI" placeholder="ISI" required><br><br>
+        <input type="number" name="Classes" placeholder="Classes" required><br><br>
+        <input type="number" name="Region" placeholder="Region" required><br><br>
+
+        <button style="background:#0069d9;color:#fff;padding:10px 20px;border-radius:6px;border:none;font-size:16px;">
+        Predict FWI 🔥
+        </button>
+    </form>
+
+    {% if prediction %}
+    <h2 style="color:#e82929;margin-top:20px;">Predicted FWI: <b>{{ prediction }}</b></h2>
+    {% endif %}
+
+</div>
